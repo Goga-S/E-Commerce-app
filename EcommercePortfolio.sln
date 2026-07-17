@@ -25,6 +25,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BuildingBlocks", "BuildingB
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildingBlock.Domain", "BuildingBlock.Domain\BuildingBlock.Domain.csproj", "{245AFA39-39B6-459A-B91F-A0F2EE67761C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Catalog.Domain", "catalog.Domain\Catalog.Domain.csproj", "{C601315A-3215-51C9-E1BE-9DB731B1FA5D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{245AFA39-39B6-459A-B91F-A0F2EE67761C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{245AFA39-39B6-459A-B91F-A0F2EE67761C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{245AFA39-39B6-459A-B91F-A0F2EE67761C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C601315A-3215-51C9-E1BE-9DB731B1FA5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C601315A-3215-51C9-E1BE-9DB731B1FA5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C601315A-3215-51C9-E1BE-9DB731B1FA5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C601315A-3215-51C9-E1BE-9DB731B1FA5D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
