@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 
 namespace catalog.Domain.Exceptions
 {
-    internal class InvalidPriceException
+    public sealed class InvalidPriceException : Exception
     {
+        public InvalidPriceException(decimal amount) :
+            base($"Price can not be negative. Received: {amount}") { }
     }
 }
