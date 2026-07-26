@@ -22,12 +22,26 @@ namespace catalog.Domain.ValueObjects
         public static Money Create (decimal amount, string currency = "USD")
         {
             if (amount < 0) throw new InvalidPriceException(amount);
-            if(string.IsNullOrWhiteSpace(currency)) throw new ArgumentException("Currency code is required.", nameof(currency));
-            var normalized = currency.Trim().ToUpperInvariant();
-
-            if(normalized.Length != 3) throw new ArgumentException("Currency code must be a 3-letter ISO code.", nameof(normalized));
             
+            var normalized = NormalizeCurrency(currency);
+
             return new Money(amount, normalized);
+        }
+
+        private static string NormalizeCurrency(string currency)
+        {
+            if(string.IsNullOrWhiteSpace(currency))
+            {
+                throw new InvalidCurrencyException(currency);
+                      
+            }
+
+            var normalized = currency.Trim().ToUpperInvariant();
+            if (normalized.Length != 3)
+            {
+                throw new InvalidCurrencyException(currency);
+            }
+            return normalized;
         }
 
         public static Money Zero(string currency = "USD") => Create(0, currency);
@@ -46,9 +60,15 @@ namespace catalog.Domain.ValueObjects
 
         public Money MultiplyBy(int quantity)
         {
-           if(quantity < 0) throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity can not be negative.");
-           return Create(Amount * quantity, Currency);
+           if(quantity < 0) throw new InvalidQuantityException(quantity);
+            return Create(Amount * quantity, Currency);
         }
+
+        public Money ApplyDiscount(decimal percentage)
+        {
+            if (percentage < 0 || percentage > 1) throw new InvalidDiscountException(percentage);
+            return Create(Amount * (1 - percentage), Currency);
+        } 
         private void EnsureSameCurrency(Money other)
         {
             if (Currency != other.Currency) throw new CurrencyMismatchException(Currency, other.Currency);
